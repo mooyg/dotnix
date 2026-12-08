@@ -1,7 +1,7 @@
 {...}: {
   programs.git.enable = true;
-  programs.git.userEmail = "mooybot@gmail.com";
-  programs.git.userName = "mooyg";
+  programs.git.settings.user.email = "mooybot@gmail.com";
+  programs.git.settings.user.name = "mooyg";
   programs.git.ignores = [
     "target"
     ".vscode"

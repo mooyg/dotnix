@@ -4,11 +4,13 @@
   ...
 }: {
   imports = [
-    specialArgs.inputs.stylix.homeManagerModules.stylix
+    specialArgs.inputs.stylix.homeModules.stylix
   ];
 
   stylix = {
     enable = true;
+    # Stylix overlays conflict with home-manager.useGlobalPkgs
+    overlays.enable = false;
     base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
     polarity = "dark";
     opacity.terminal = 1.0;

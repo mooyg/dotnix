@@ -27,6 +27,6 @@
     }
   ];
 
-  programs.zsh.initExtra = "
+  programs.zsh.initContent = "
   ";
 }

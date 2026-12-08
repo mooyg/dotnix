@@ -16,6 +16,8 @@
     gping # ping, but with a graph(TUI)
     doggo # DNS client for humans
     lazygit # git tui
+    # AI coding agent
+    opencode
   ];
   programs = {
     eza = {
