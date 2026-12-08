@@ -4,5 +4,7 @@
   programs.mise = {
     enable = true;
     enableZshIntegration = true;
+    # mise defaults to compiling runtimes from source on NixOS; nix-ld runs the prebuilt ones.
+    globalConfig.settings.all_compile = false;
   };
 }
