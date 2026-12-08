@@ -7,6 +7,5 @@
     spotify
     kitty
     proton-pass
-    t3code
   ];
 }
