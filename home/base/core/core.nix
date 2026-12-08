@@ -18,6 +18,7 @@
     lazygit # git tui
     # AI coding agent
     opencode
+    claude-code
   ];
   programs = {
     eza = {
