@@ -8,5 +8,7 @@
     kitty
     proton-pass
     anomaly-hex # Hex voice dictation
+    ffmpeg # video renders and test footage (needs libass for captions)
+    openssl # key generation in project setup scripts
   ];
 }
