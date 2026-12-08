@@ -10,4 +10,9 @@
     "*.swp"
     "node_modules"
   ];
+
+  # Install gh and register it as git's credential helper for github.com,
+  # so HTTPS clones/pushes reuse the `gh auth login` token.
+  programs.gh.enable = true;
+  programs.gh.gitCredentialHelper.enable = true;
 }
