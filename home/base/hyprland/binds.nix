@@ -1,6 +1,6 @@
 {...}: {
   wayland.windowManager.hyprland.settings = {
-    "$mod" = "ALT";
+    "$modifier" = "ALT";
     bind = [
       "$modifier,Return,exec,alacritty"
       "$modifier,Space,exec,rofi -show"
