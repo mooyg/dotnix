@@ -6,6 +6,7 @@
     ./base/hyprland.nix
     ./base/nix.nix
     ./base/packages.nix
+    ./base/nix-ld.nix
     ./base/users.nix
     ./base/docker.nix
     ./base/fonts.nix

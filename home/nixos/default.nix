@@ -14,6 +14,7 @@
     ./core/stylix.nix
     ./core/vicinae.nix
     ./core/t3code.nix
+    ./core/mise.nix
     ../base/core/direnv.nix
   ];
 }
