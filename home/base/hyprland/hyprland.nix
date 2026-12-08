@@ -1,6 +1,11 @@
 {pkgs, ...}: {
   imports = [./animations-def.nix ./waybar.nix ./binds.nix ./hypridle.nix];
-  home.packages = with pkgs; [swappy swaynotificationcenter wlogout libnotify pavucontrol];
+  home.packages = with pkgs; [grimblast swappy swaynotificationcenter wlogout libnotify pavucontrol];
+  xdg.configFile."swappy/config".text = ''
+    [Default]
+    save_dir=$HOME/Pictures/Screenshots
+    early_exit=true
+  '';
   wayland.windowManager.hyprland = {
     enable = true;
     package = pkgs.hyprland;

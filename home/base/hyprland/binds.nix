@@ -9,6 +9,14 @@
     hl.bind(mod .. " + SHIFT + Q", hl.dsp.exec_cmd("brave"))
     hl.bind(mod .. " + SHIFT + D", hl.dsp.exec_cmd("discord"))
 
+    -- Screenshots: copied to clipboard and saved to ~/Pictures/Screenshots
+    local shot = "mkdir -p ~/Pictures/Screenshots && XDG_SCREENSHOTS_DIR=~/Pictures/Screenshots grimblast --notify copysave "
+    hl.bind("Print", hl.dsp.exec_cmd(shot .. "area"))
+    hl.bind("SHIFT + Print", hl.dsp.exec_cmd(shot .. "output"))
+    hl.bind(mod .. " + Print", hl.dsp.exec_cmd(shot .. "active"))
+    hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(shot .. "area"))
+    hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("grimblast save area - | swappy -f -"))
+
     -- Windows
     hl.bind(mod .. " + Q", hl.dsp.window.close())
     hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
