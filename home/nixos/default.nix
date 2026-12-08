@@ -12,7 +12,7 @@
     ../base/hyprland/hyprland.nix
     ./core/core.nix
     ./core/stylix.nix
-    ./core/rofi.nix
+    ./core/vicinae.nix
     ../base/core/direnv.nix
   ];
 }

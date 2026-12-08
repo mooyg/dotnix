@@ -114,8 +114,7 @@ in
           "custom/startmenu" = {
             tooltip = false;
             format = "";
-            # exec = "rofi -show drun";
-            on-click = "sleep 0.1 && rofi -show drun";
+            on-click = "sleep 0.1 && vicinae toggle";
           };
           "custom/notification" = {
             tooltip = false;

@@ -5,7 +5,7 @@
 
     -- Apps
     hl.bind(mod .. " + Return", hl.dsp.exec_cmd("alacritty"))
-    hl.bind(mod .. " + Space", hl.dsp.exec_cmd("rofi -show"))
+    hl.bind(mod .. " + Space", hl.dsp.exec_cmd("vicinae toggle"))
     hl.bind(mod .. " + SHIFT + Q", hl.dsp.exec_cmd("brave"))
     hl.bind(mod .. " + SHIFT + D", hl.dsp.exec_cmd("discord"))
 

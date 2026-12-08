@@ -24,6 +24,9 @@
       };
     };
     extraConfig = ''
+      -- Native resolution at 1x; Hyprland otherwise auto-picks 1.5x on the 1080p panel.
+      hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+
       hl.on("hyprland.start", function()
         hl.exec_cmd("killall -q waybar; sleep .5 && waybar")
       end)
