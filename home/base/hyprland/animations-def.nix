@@ -2,11 +2,12 @@
   wayland.windowManager.hyprland.extraLuaFiles.animations = ''
     hl.config({ animations = { enabled = true } })
 
-    hl.curve("wind",   { type = "bezier", points = { {-1.05, 0.9}, {0.1, 1.05} } })
-    hl.curve("winIn",  { type = "bezier", points = { {-1.1, 1.1},  {0.1, 1.1}  } })
-    hl.curve("winOut", { type = "bezier", points = { {-1.3, -0.3}, {0, 1}      } })
+    hl.curve("wind",   { type = "bezier", points = { {-1, 0.9}, {0.1, 1.05} } })
+    hl.curve("winIn",  { type = "bezier", points = { {-1, 1.1},  {0.1, 1.1}  } })
+    hl.curve("winOut", { type = "bezier", points = { {-1, -0.3}, {0, 1}      } })
     hl.curve("liner",  { type = "bezier", points = { {0, 1},       {1, 1}      } })
 
+    -- Hyprland 0.57 limits bezier points to [-1, ...], so the old -1.05/-1.1/-1.3 are clamped to -1.
     -- All animations are switched off (same as the old config); flip enabled to turn one on.
     hl.animation({ leaf = "windows",     enabled = false, speed = 6,  bezier = "wind",    style = "slide" })
     hl.animation({ leaf = "windowsIn",   enabled = false, speed = 6,  bezier = "winIn",   style = "slide" })
