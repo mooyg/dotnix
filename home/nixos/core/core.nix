@@ -7,5 +7,6 @@
     spotify
     kitty
     proton-pass
+    anomaly-hex # Hex voice dictation
   ];
 }
