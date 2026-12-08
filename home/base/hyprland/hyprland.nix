@@ -4,6 +4,8 @@
   wayland.windowManager.hyprland = {
     enable = true;
     package = pkgs.hyprland;
+    # Hyprland 0.57+ only reads ~/.config/hypr/hyprland.lua; hyprland.conf is no longer supported.
+    configType = "lua";
     systemd = {
       enable = true;
       enableXdgAutostart = true;
@@ -12,20 +14,19 @@
     xwayland = {
       enable = true;
     };
-    settings = {
-      "$terminal" = "alacritty";
-      exec-once = [
-        "killall -q waybar;sleep .5 && waybar"
-      ];
-      input = {
-        repeat_delay = 300;
-
-        touchpad = {
-          natural_scroll = true;
-          disable_while_typing = true;
-          scroll_factor = 0.8;
-        };
+    # Rendered as hl.config({ ... }); Stylix adds its colors here too.
+    settings.config.input = {
+      repeat_delay = 300;
+      touchpad = {
+        natural_scroll = true;
+        disable_while_typing = true;
+        scroll_factor = 0.8;
       };
     };
+    extraConfig = ''
+      hl.on("hyprland.start", function()
+        hl.exec_cmd("killall -q waybar; sleep .5 && waybar")
+      end)
+    '';
   };
 }
