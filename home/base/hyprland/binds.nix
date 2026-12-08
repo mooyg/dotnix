@@ -19,7 +19,7 @@
 
     -- Windows
     hl.bind(mod .. " + Q", hl.dsp.window.close())
-    hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
+    hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 
     -- Focus (vim keys)
     hl.bind(mod .. " + h", hl.dsp.focus({ direction = "left" }))
