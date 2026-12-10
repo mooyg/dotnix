@@ -11,5 +11,6 @@
     ffmpeg # video renders and test footage (needs libass for captions)
     openssl # key generation in project setup scripts
     trayscale # tailscale GUI / tray icon
+    google-cloud-sdk # gcloud CLI
   ];
 }
