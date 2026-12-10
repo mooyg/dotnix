@@ -9,6 +9,7 @@
     ./base/nix-ld.nix
     ./base/users.nix
     ./base/docker.nix
+    ./base/tailscale.nix
     ./base/fonts.nix
   ];
 }
