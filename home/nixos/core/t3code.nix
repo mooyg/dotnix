@@ -23,7 +23,7 @@
     pname = "t3code-desktop";
     inherit version profile;
     src = appimage;
-    extraPkgs = pkgs: [pkgs.libsecret];
+    extraPkgs = pkgs: [pkgs.libsecret pkgs.vulkan-loader];
     extraInstallCommands = ''
       install -Dm444 ${appimageContents}/*.desktop $out/share/applications/t3code.desktop
       substituteInPlace $out/share/applications/t3code.desktop \
@@ -40,7 +40,7 @@
   cli = pkgs.buildFHSEnv {
     name = "t3";
     inherit profile;
-    targetPkgs = pkgs: [pkgs.stdenv.cc.cc.lib pkgs.libsecret];
+    targetPkgs = pkgs: [pkgs.stdenv.cc.cc.lib pkgs.libsecret pkgs.vulkan-loader];
     runScript = "${cliDist}/t3";
   };
 in {

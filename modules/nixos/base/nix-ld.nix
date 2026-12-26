@@ -25,5 +25,7 @@
     nspr
     nss
     pango
+    # Vulkan loader for T3 Code's local speech worker (@transcribe-cpp Vulkan GPU backend)
+    vulkan-loader
   ];
 }
