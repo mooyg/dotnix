@@ -43,6 +43,55 @@
     targetPkgs = pkgs: [pkgs.stdenv.cc.cc.lib pkgs.libsecret pkgs.vulkan-loader];
     runScript = "${cliDist}/t3";
   };
+
+  # Pin T3's speech worker to one thread per physical core to prevent ggml-cpu
+  # spin-barrier stalls across hyperthreads, without limiting agent/build jobs.
+  speechAffinityScript = pkgs.writeShellApplication {
+    name = "t3-speech-affinity";
+    runtimeInputs = with pkgs; [coreutils gawk inotify-tools procps util-linux];
+    text = ''
+      models_dir="$HOME/.t3/userdata/speech/models"
+      mkdir -p "$models_dir"
+
+      physical_cores="$(
+        awk -F'[-,]' '{print $1}' /sys/devices/system/cpu/cpu[0-9]*/topology/thread_siblings_list \
+          | sort -nu \
+          | paste -sd,
+      )"
+      [ -n "$physical_cores" ] || exit 0
+
+      pin_workers() {
+        local pid
+        while read -r pid; do
+          [ -n "$pid" ] || continue
+          taskset -apc "$physical_cores" "$pid" >/dev/null 2>&1 || true
+        done < <(pgrep -f '/t3 __speech-worker' || true)
+      }
+
+      pin_workers
+
+      inotifywait -m -q -e open --format '%f' "$models_dir" | while read -r file; do
+        case "$file" in
+          *.gguf) pin_workers ;;
+        esac
+      done
+    '';
+  };
 in {
   home.packages = [desktop cli];
+
+  systemd.user.services.t3-speech-affinity = {
+    Unit = {
+      Description = "Pin T3 Code speech worker to physical CPU cores";
+      After = ["default.target"];
+    };
+    Service = {
+      ExecStart = "${speechAffinityScript}/bin/t3-speech-affinity";
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+    Install = {
+      WantedBy = ["default.target"];
+    };
+  };
 }
