@@ -10,7 +10,6 @@
     ./base/users.nix
     ./base/docker.nix
     ./base/tailscale.nix
-    ./base/remote-agent.nix
     ./base/fonts.nix
   ];
 }
